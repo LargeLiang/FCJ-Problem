@@ -1,4 +1,4 @@
-"""Three-register VM and exact tests for the single-item loops of stage 7."""
+"""Three-register VM and exact tests for single-item loops."""
 
 from fractions import Fraction
 from math import isqrt
@@ -109,5 +109,6 @@ if __name__ == "__main__":
     for filename, keep in (("adaptive.fcj", ""), ("fused.fcj", ""), ("compact.fcj", ""),
                            ("mix_20.fcj", ""), ("direct.fcj", ""), ("carry_once.fcj", "C"),
                            ("previous_square.fcj", "BC"), ("carry_secant.fcj", "BC"),
-                           ("reciprocal.fcj", "BC")):
+                           ("reciprocal.fcj", "BC"), ("rational.fcj", ""),
+                           ("newton21.fcj", ""), ("compact17.fcj", "")):
         certify(filename, keep)

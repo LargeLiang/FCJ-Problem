@@ -68,6 +68,38 @@ def extremes():
 
 
 class Programs(unittest.TestCase):
+    def test_rational_parameters(self):
+        from rational_search import ALL, LOW, HIGH, x_params, y_params, nested, fractional
+        for inputs, counts in [(LOW, (236, 27)), (HIGH, (12, 6)), (ALL, (0, 0))]:
+            self.assertEqual((len(list(x_params(inputs))), len(list(y_params(inputs)))), counts)
+        self.assertEqual(list(fractional()), [(71, -3, 13, 1, 3)])
+        choices = list(nested())
+        self.assertEqual(len(choices), 86)
+        self.assertIn((24, 5, 505, 141, 22), choices)
+        for u, s, m, v, t in choices:
+            for x in ALL:
+                k = (x+v-m//((x+u)//s))//t
+                r = x-k*k
+                num = 71*r-3
+                digit = (abs(num)//(13*k+r+3)) * (-1 if num < 0 else 1)
+                self.assertEqual((k, digit), divmod(isqrt(100*x), 10))
+
+    def test_short_programs(self):
+        from stage7_verify import VM, certify
+        for name, size, total, peak in [("rational.fcj", 21, 2079, 1278),
+                                        ("newton21.fcj", 21, 2079, 1332),
+                                        ("compact17.fcj", 17, 2787, 1278)]:
+            with self.subTest(program=name):
+                self.assertEqual(certify(name, verbose=False), (size, total))
+                vm = VM(name)
+                for x in range(1, 100):
+                    n, _ = vm.run([x])
+                    self.assertEqual(n, 21 if size == 21 else 53-4*isqrt(x))
+                self.assertEqual(vm.peak, peak)
+                if size == 21:
+                    self.assertEqual([op for op in vm.code if len(op) == 2], [("go", 0)])
+                    self.assertFalse(any(op[0] == "cmp" for op in vm.code))
+
     def test_stage7(self):
         from stage7_verify import certify
         for name, keep, size, expected in (
