@@ -1,0 +1,25 @@
+sgn to C from 0
+0 then
+sgn to A from N
+dvd to C from 4
+add to C from A
+add to C from 31
+dvd to C from 6
+sgn to B from C
+ply to B from C
+dvd to B from 4
+add to B from A
+dvd to B from C
+sgn to X from B
+sgn to C from B
+ply to C from B
+mns to A from C
+sgn to C from A
+ply to C from 3
+dvd to C from B
+ply to B from 15
+add to B from C
+ply to A from 74
+dvd to A from B
+sgn to Y from A
+go to 0

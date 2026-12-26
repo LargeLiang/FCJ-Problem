@@ -1,0 +1,20 @@
+0 then
+sgn to A from N
+mns to A from 100
+sgn to B from 21
+1 then
+mns to B from 2
+add to A from B
+cmp to A from 0
+small then go to 1
+dvd to B from 2
+sgn to X from B
+sgn to C from A
+ply to C from 3
+dvd to C from B
+ply to B from 15
+add to B from C
+ply to A from 74
+dvd to A from B
+sgn to Y from A
+go to 0

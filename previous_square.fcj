@@ -1,0 +1,33 @@
+sgn to B from 64
+sgn to C from 17
+0 then
+mns to B from N
+cmp to B from 0
+large then go to 2
+1 then
+add to B from C
+add to C from 2
+cmp to B from 0
+small then go to 1
+equal then go to 3
+2 then
+mns to C from 2
+mns to B from C
+cmp to B from 0
+large then go to 2
+3 then
+ply to B from -10
+sgn to A from C
+ply to A from A
+dvd to A from 4
+add to B from A
+dvd to A from 5
+ply to A from 5
+mns to B from A
+dvd to B from C
+sgn to Y from B
+sgn to B from C
+dvd to B from 2
+sgn to X from B
+ply to B from B
+go to 0

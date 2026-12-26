@@ -1,0 +1,136 @@
+go to 10
+
+1 then
+sgn to X from 2
+ply to A from 2
+mns to A from 8
+go to 23
+
+5 then
+sgn to Y from 7
+go to 10
+
+7 then
+mns to A from 26
+sgn to Y from A
+
+9 then
+sgn to X from 5
+
+10 then
+sgn to A from N
+cmp to A from 63
+large then go to 64
+cmp to A from 35
+large then go to 42
+cmp to A from 15
+large then go to 31
+cmp to A from 9
+small then go to 89
+
+19 then
+sgn to X from 3
+ply to A from 7
+mns to A from 61
+dvd to A from 5
+
+23 then
+sgn to Y from A
+sgn to A from N
+cmp to A from 63
+large then go to 64
+cmp to A from 35
+large then go to 42
+cmp to A from 16
+small then go to 87
+
+31 then
+cmp to A from 25
+large then go to 7
+equal then go to 96
+sgn to X from 4
+mns to A from 16
+sgn to Y from A
+sgn to A from N
+cmp to A from 63
+large then go to 64
+cmp to A from 36
+small then go to 85
+
+42 then
+cmp to A from 48
+large then go to 56
+
+44 then
+sgn to X from 6
+ply to A from 7
+mns to A from 251
+dvd to A from 9
+sgn to Y from A
+sgn to A from N
+cmp to A from 63
+large then go to 64
+cmp to A from 36
+small then go to 85
+cmp to A from 49
+small then go to 44
+
+56 then
+sgn to X from 7
+ply to A from 2
+mns to A from 98
+dvd to A from 3
+sgn to Y from A
+sgn to A from N
+cmp to A from 64
+small then go to 83
+
+64 then
+cmp to A from 80
+large then go to 76
+
+66 then
+sgn to X from 8
+ply to A from 7
+mns to A from 446
+dvd to A from 12
+sgn to Y from A
+sgn to A from N
+cmp to A from 64
+small then go to 83
+cmp to A from 81
+small then go to 66
+
+76 then
+sgn to X from 9
+mns to A from 81
+dvd to A from 2
+sgn to Y from A
+sgn to A from N
+cmp to A from 63
+large then go to 64
+
+83 then
+cmp to A from 35
+large then go to 42
+
+85 then
+cmp to A from 15
+large then go to 31
+
+87 then
+cmp to A from 8
+large then go to 19
+
+89 then
+cmp to A from 3
+large then go to 1
+sgn to X from 1
+equal then go to 5
+ply to A from 4
+mns to A from 4
+go to 23
+
+96 then
+sgn to Y from 0
+go to 9

@@ -1,0 +1,43 @@
+sgn to B from 133
+sgn to C from 0
+
+0 then
+sgn to A from N
+add to B from C
+add to B from 147
+dvd to B from 38
+
+1 then
+sgn to C from B
+add to C from 1
+ply to B from C
+add to B from A
+add to C from C
+mns to C from 1
+dvd to B from C
+dvd to C from 2
+cmp to B from C
+equal then go to 2
+go to 1
+
+2 then
+sgn to X from B
+ply to C from B
+mns to A from C
+ply to A from 95
+mns to A from 5
+ply to B from 19
+sgn to C from B
+
+3 then
+cmp to A from C
+small then go to 4
+mns to A from C
+add to C from 2
+go to 3
+
+4 then
+mns to C from B
+dvd to C from 2
+sgn to Y from C
+go to 0

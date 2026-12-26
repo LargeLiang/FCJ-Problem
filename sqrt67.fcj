@@ -1,0 +1,84 @@
+0 then
+sgn to A from N
+cmp to A from 48
+large then go to 70
+cmp to A from 24
+large then go to 50
+cmp to A from 15
+large then go to 4
+cmp to A from 8
+large then go to 3
+cmp to A from 3
+large then go to 2
+sgn to X from 1
+ply to A from 7
+mns to A from 6
+dvd to A from 2
+sgn to Y from A
+go to 0
+
+2 then
+sgn to X from 2
+ply to A from 2
+mns to A from 8
+sgn to Y from A
+go to 0
+
+3 then
+sgn to X from 3
+ply to A from 7
+mns to A from 61
+dvd to A from 5
+sgn to Y from A
+go to 0
+
+4 then
+sgn to X from 4
+mns to A from 16
+sgn to Y from A
+go to 0
+
+50 then
+cmp to A from 35
+large then go to 6
+sgn to X from 5
+ply to A from 9
+mns to A from 225
+dvd to A from 10
+sgn to Y from A
+go to 0
+
+6 then
+sgn to X from 6
+ply to A from 7
+mns to A from 251
+dvd to A from 9
+sgn to Y from A
+go to 0
+
+70 then
+cmp to A from 80
+large then go to 9
+cmp to A from 63
+large then go to 8
+sgn to X from 7
+ply to A from 2
+mns to A from 98
+dvd to A from 3
+sgn to Y from A
+go to 0
+
+8 then
+sgn to X from 8
+ply to A from 7
+mns to A from 446
+dvd to A from 12
+sgn to Y from A
+go to 0
+
+9 then
+sgn to X from 9
+mns to A from 81
+dvd to A from 2
+sgn to Y from A
+go to 0
