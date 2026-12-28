@@ -148,20 +148,25 @@ def check_nested():
     return params
 
 
-def fractional():
+def fractional(*, translated=False):
     """All trunc((a*r+b)/(c*k+g*r+h)), positive denominator, c,g >= 0.
 
-    Both the product a*r and the numerator after adding b must fit. The
-    order used for D is (c*k+g*r)+h. Its partial sum is at most 9*190/8.
+    Normally the product a*r must fit. With translated=True, allow a
+    different origin for r and bound only the final numerator. Callers
+    must check their own intermediate values. Coefficients returned
+    in both cases refer to the unshifted r. The partial sum c*k+g*r is
+    at most 9*190/8.
     """
     import numpy as np
 
     k, r, y = np.array([truth(x) for x in ALL]).T
     # r=18 forces a<=95.  At x=99 the result is 9, so D<=191.
     # D(99)-D(1)=8*c+18*g <=190 since D(1)>=1.
-    a = np.arange(1, LIMIT//18+1)[:, None]
-    product = a*r
     cap = LIMIT//9
+    # In the translated case b >= 1-D(1) >= 1-cap and 18*a+b <= LIMIT.
+    a_max = (LIMIT + (cap-1 if translated else 0))//18
+    a = np.arange(1, a_max+1)[:, None]
+    product = a*r
     for g in range((cap-1)//18+1):
         for c in range((cap-1-18*g)//8+1):
             for h in range(1-c, cap-9*c-18*g+1):

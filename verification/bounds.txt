@@ -1,0 +1,15 @@
+prefix 1..90, first k : 461 forms, 175866 boxes, no solution
+prefix 1..90, first y : 461 forms, 106424 boxes, no solution
+shift 3 : separable case excluded, 368951 forms, 19081674 boxes, no solution
+shift 4 : separable case excluded, 368951 forms, 18714632 boxes, no solution
+shift 5 : separable case excluded, 368951 forms, 21026756 boxes, no solution
+shift 6 : separable case excluded, 368951 forms, 21249636 boxes, no solution
+k : 14033 forms, 80941694 boxes, no solution
+y : 13175 forms, 25265002 boxes, no solution
+sum : 15243 forms, 127680282 boxes, no solution
+difference : 15243 forms, 118881474 boxes, no solution
+scaled : 15243 forms, 75919668 boxes, no solution
+aux-k : envelopes excluded, 8510 forms, 4278024 boxes, no solution
+aux-y : envelopes excluded, 8510 forms, 3323324 boxes, no solution
+pair-k : 15360 forms, 5113398 boxes, no solution
+pair-y : 15360 forms, 5103784 boxes, no solution

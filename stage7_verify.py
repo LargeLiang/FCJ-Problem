@@ -13,12 +13,12 @@ BASE = Path(__file__).parent
 
 
 class VM:
-    def __init__(self, name):
-        self.code, self.labels = load(BASE / name, three_registers=True)
+    def __init__(self, name, *, line_limit=100):
+        self.code, self.labels = load(BASE / name, three_registers=True, line_limit=line_limit)
         self.peak = 0
 
-    def run(self, data, state=(0, ())):
-        """Suspend at a failed read of N, before reading the old destination."""
+    def run(self, data, state=(0, ()), *, natural_end=False):
+        """By default suspend at the exhausted read. Batch mode requires EOF in code."""
         pc, saved = state
         regs = dict(saved)
         out = {"X": [], "Y": []}
@@ -64,7 +64,11 @@ class VM:
                     assert self.peak <= 1727
                 pc += 1
             lines += 1
-        assert pc < len(self.code), "expected a loop ending on exhausted N"
+        if natural_end:
+            assert pc == len(self.code), "expected natural termination"
+            assert next(it, None) is None, "unread batch inputs"
+        else:
+            assert pc < len(self.code), "expected a loop ending on exhausted N"
         expected = [isqrt(100*x) for x in data]
         assert out == {"X": [d//10 for d in expected], "Y": [d%10 for d in expected]}, (data, out)
         return lines, (pc, tuple(sorted(regs.items())))
@@ -110,5 +114,7 @@ if __name__ == "__main__":
                            ("mix_20.fcj", ""), ("direct.fcj", ""), ("carry_once.fcj", "C"),
                            ("previous_square.fcj", "BC"), ("carry_secant.fcj", "BC"),
                            ("reciprocal.fcj", "BC"), ("rational.fcj", ""),
-                           ("newton21.fcj", ""), ("compact17.fcj", "")):
+                           ("newton21.fcj", ""), ("compact17.fcj", ""),
+                           ("rational19.fcj", ""), ("compact16.fcj", ""),
+                           ("uniform13.fcj", "")):
         certify(filename, keep)

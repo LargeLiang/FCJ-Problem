@@ -1,0 +1,21 @@
+0 then
+sgn to A from N
+add to A from 3
+sgn to B from 462
+dvd to B from A
+add to B from 24
+sgn to C from A
+add to C from 177
+dvd to C from B
+sgn to X from C
+
+sgn to B from C
+ply to B from C
+mns to A from B
+ply to C from 13
+add to C from A
+ply to A from 71
+mns to A from 216
+dvd to A from C
+sgn to Y from A
+go to 0

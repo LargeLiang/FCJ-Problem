@@ -6,7 +6,7 @@ from math import isqrt
 from pathlib import Path
 
 
-def load(path, *, three_registers=False):
+def load(path, *, three_registers=False, line_limit=100):
     code, labels = [], {}
     for line in path.read_text(encoding="utf-8").splitlines():
         w = line.split()
@@ -37,7 +37,8 @@ def load(path, *, three_registers=False):
                 q = int(q)
                 assert -1727 <= q <= 1727
             code.append((op, p, q))
-    assert len(code) <= 100
+    if line_limit is not None:
+        assert len(code) <= line_limit
     for cmd in code:
         if len(cmd) == 2:
             assert cmd[1] in labels
